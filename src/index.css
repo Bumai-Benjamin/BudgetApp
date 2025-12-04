@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark modern color palette - grey, silver, black */
+  --primary: #2d3436;
+  --primary-dark: #1a1a1a;
+  --accent: #555555;
+  --accent-light: #707070;
+  --success: #4a7c59;
+  --warning: #b8860b;
+  --danger: #8b3a3a;
+  --neutral-50: #f5f5f5;
+  --neutral-100: #efefef;
+  --neutral-200: #e0e0e0;
+  --neutral-300: #d3d3d3;
+  --neutral-400: #a9a9a9;
+  --neutral-500: #808080;
+  --neutral-600: #696969;
+  --neutral-700: #505050;
+  --neutral-800: #353535;
+  --neutral-900: #1a1a1a;
+  --glass-bg: rgba(45, 52, 54, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  @apply bg-neutral-100 text-neutral-900 antialiased;
+  background: linear-gradient(135deg, #f5f5f5 0%, #efefef 100%);
+  min-height: 100vh;
+}
+
+.app-container {
+  @apply min-h-screen flex;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Interactive button styles */
+.btn-primary {
+  @apply px-6 py-3 rounded-full font-semibold transition-all duration-300;
+  background: linear-gradient(135deg, #2d3436 0%, #1a1a1a 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-full font-semibold transition-all duration-300;
+  background: var(--neutral-200);
+  color: var(--neutral-900);
+  border: 2px solid var(--neutral-300);
+}
+
+.btn-secondary:hover {
+  border-color: var(--neutral-600);
+  color: var(--neutral-900);
+  background: var(--neutral-100);
+}
+
+/* Card styles */
+.card-modern {
+  @apply p-6 rounded-2xl transition-all duration-300;
+  background: white;
+  border: 1px solid #d3d3d3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card-modern:hover {
+  border-color: #a9a9a9;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Input styles */
+input, textarea, select {
+  @apply px-4 py-3 rounded-lg border-2 border-neutral-200 transition-all duration-300;
+  font-family: 'Inter', sans-serif;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--neutral-600);
+  box-shadow: 0 0 0 3px rgba(45, 52, 54, 0.1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-400);
+}
